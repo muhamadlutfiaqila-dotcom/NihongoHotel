@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Vocabulary Learning</title>
+    <title>Hospitality Vocab - English & Japanese</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
         
         body {
             font-family: 'Poppins', sans-serif;
             scroll-behavior: smooth;
+        }
+
+        .jp-font {
+            font-family: 'Noto Sans JP', sans-serif;
         }
 
         .vocab-card:hover {
@@ -28,8 +32,8 @@
 
     <!-- Header -->
     <header class="bg-blue-900 text-white py-12 px-6 text-center shadow-lg">
-        <h1 class="text-4xl font-bold mb-2">Hospitality English</h1>
-        <p class="text-blue-200">Kuasai Kosakata Perhotelan dengan Mudah dan Cepat</p>
+        <h1 class="text-4xl font-bold mb-2">Hospitality Learning</h1>
+        <p class="text-blue-200 text-lg">English & Japanese Vocabulary for Hotel Staff</p>
     </header>
 
     <!-- Main Content -->
@@ -37,10 +41,10 @@
         
         <!-- Navigation Tabs -->
         <div class="flex flex-wrap justify-center gap-4 mb-10">
-            <button onclick="filterCategory('all')" id="tab-all" class="category-tab active px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors">Semua</button>
-            <button onclick="filterCategory('front-office')" id="tab-front-office" class="category-tab px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors">Front Office</button>
-            <button onclick="filterCategory('housekeeping')" id="tab-housekeeping" class="category-tab px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors">Housekeeping</button>
-            <button onclick="filterCategory('fnb')" id="tab-fnb" class="category-tab px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors">Food & Beverage</button>
+            <button onclick="filterCategory('all')" id="tab-all" class="category-tab active px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors shadow-sm">Semua</button>
+            <button onclick="filterCategory('front-office')" id="tab-front-office" class="category-tab px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors shadow-sm">Front Office</button>
+            <button onclick="filterCategory('housekeeping')" id="tab-housekeeping" class="category-tab px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors shadow-sm">Housekeeping</button>
+            <button onclick="filterCategory('fnb')" id="tab-fnb" class="category-tab px-6 py-2 rounded-full border border-blue-900 font-medium transition-colors shadow-sm">Food & Beverage</button>
         </div>
 
         <!-- Vocabulary Grid -->
@@ -51,53 +55,141 @@
         <!-- Quiz Section -->
         <section class="mt-20 bg-white p-8 rounded-2xl shadow-xl border border-slate-200">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-blue-900">Uji Kemampuanmu</h2>
-                <p class="text-slate-500">Tebak arti dari kata berikut!</p>
+                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Mini Game</span>
+                <h2 class="text-3xl font-bold text-blue-900 mt-2">Uji Kemampuanmu</h2>
+                <p class="text-slate-500">Tebak arti kata bahasa Jepang berikut dalam bahasa Indonesia!</p>
             </div>
             
             <div id="quiz-container" class="max-w-md mx-auto text-center">
-                <div class="bg-slate-100 p-6 rounded-xl mb-6">
-                    <h3 id="quiz-word" class="text-2xl font-bold text-blue-600 mb-2">---</h3>
-                    <p class="text-sm text-slate-500 italic">Kategori: <span id="quiz-cat">-</span></p>
+                <div class="bg-slate-100 p-8 rounded-xl mb-6">
+                    <h3 id="quiz-word" class="text-3xl font-bold text-blue-600 mb-2 jp-font">---</h3>
+                    <p id="quiz-romaji" class="text-slate-500 italic mb-2">---</p>
+                    <p class="text-xs text-slate-400 font-bold tracking-widest uppercase"><span id="quiz-cat">-</span></p>
                 </div>
                 
                 <div id="quiz-options" class="grid grid-cols-1 gap-3">
                     <!-- Options injected by JS -->
                 </div>
 
-                <div id="quiz-feedback" class="mt-4 font-semibold hidden"></div>
+                <div id="quiz-feedback" class="mt-4 p-3 rounded-lg font-semibold hidden"></div>
                 
-                <button onclick="generateQuiz()" class="mt-6 text-blue-600 hover:underline font-medium">Lanjut ke kata berikutnya &rarr;</button>
+                <button onclick="generateQuiz()" class="mt-8 text-blue-600 hover:text-blue-800 font-bold flex items-center justify-center w-full">
+                    Ganti Kata &nbsp; &orarr;
+                </button>
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-8 mt-20 text-center">
-        <p>&copy; 2024 Pembelajaran Kosakata Perhotelan. Dibuat untuk tujuan edukasi.</p>
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-20 text-center">
+        <p class="font-semibold text-white mb-2">Hotel Vocab App</p>
+        <p class="text-sm px-6 italic">"Omotenashi: Pelayanan sepenuh hati dari budaya Jepang untuk dunia perhotelan."</p>
     </footer>
 
     <script>
         const vocabulary = [
             // Front Office
-            { word: "Check-in", translation: "Proses pendaftaran kedatangan tamu", category: "front-office", note: "Biasanya memerlukan ID dan kartu kredit." },
-            { word: "Reservation", translation: "Pemesanan kamar sebelumnya", category: "front-office", note: "Bisa dilakukan via telepon atau online." },
-            { word: "Concierge", translation: "Petugas yang membantu urusan informasi & transportasi", category: "front-office", note: "Ahli dalam rekomendasi lokal." },
-            { word: "Vacancy", translation: "Ketersediaan kamar kosong", category: "front-office", note: "Lawan katanya adalah 'No Vacancy'." },
-            { word: "Suite", translation: "Kamar dengan ruang tamu terpisah", category: "front-office", note: "Tipe kamar yang lebih mewah." },
+            { 
+                word: "Check-in", 
+                jp: "チェックイン", 
+                romaji: "Chekku-in",
+                translation: "Proses pendaftaran tamu", 
+                category: "front-office", 
+                note: "Sama dengan bahasa Inggris." 
+            },
+            { 
+                word: "Reservation", 
+                jp: "予約", 
+                romaji: "Yoyaku",
+                translation: "Pemesanan kamar", 
+                category: "front-office", 
+                note: "Contoh: 'Yoyaku ga arimasu' (Ada reservasi)." 
+            },
+            { 
+                word: "Customer", 
+                jp: "お客様", 
+                romaji: "Okyakusama",
+                translation: "Tamu/Pelanggan", 
+                category: "front-office", 
+                note: "Istilah yang sangat sopan untuk menyapa tamu." 
+            },
+            { 
+                word: "Full house", 
+                jp: "満室", 
+                romaji: "Manshitsu",
+                translation: "Kamar penuh", 
+                category: "front-office", 
+                note: "Lawan dari 'Kuushitsu' (ada kamar kosong)." 
+            },
             
             // Housekeeping
-            { word: "Amenities", translation: "Fasilitas penunjang (sabun, sampo, dll)", category: "housekeeping", note: "Diberikan secara gratis di kamar." },
-            { word: "Turn-down Service", translation: "Layanan merapikan tempat tidur sore hari", category: "housekeeping", note: "Biasanya termasuk meletakkan cokelat di bantal." },
-            { word: "Linen", translation: "Kain perlengkapan (sprei, handuk, dll)", category: "housekeeping", note: "Harus diganti secara berkala." },
-            { word: "Houseman", translation: "Petugas pembersih area publik", category: "housekeeping", note: "Bertanggung jawab atas lobby, lorong, dll." },
+            { 
+                word: "Bedsheet", 
+                jp: "シーツ", 
+                romaji: "Shiitsu",
+                translation: "Sprei tempat tidur", 
+                category: "housekeeping", 
+                note: "Dari kata serapan 'Sheets'." 
+            },
+            { 
+                word: "Towel", 
+                jp: "タオル", 
+                romaji: "Taoru",
+                translation: "Handuk", 
+                category: "housekeeping", 
+                note: "Pastikan selalu bersih dan lembut." 
+            },
+            { 
+                word: "Cleaning", 
+                jp: "掃除", 
+                romaji: "Souji",
+                translation: "Pembersihan", 
+                category: "housekeeping", 
+                note: "Aktivitas utama departemen ini." 
+            },
+            { 
+                word: "Pillow", 
+                jp: "枕", 
+                romaji: "Makura",
+                translation: "Bantal", 
+                category: "housekeeping", 
+                note: "Bagian dari linen kamar." 
+            },
             
             // F&B
-            { word: "Buffet", translation: "Prasmanan (makan sepuasnya)", category: "fnb", note: "Umum ditemukan saat sarapan." },
-            { word: "A la Carte", translation: "Pemesanan makanan per satuan menu", category: "fnb", note: "Harga ditentukan per item." },
-            { word: "Complimentary", translation: "Layanan atau barang yang gratis", category: "fnb", note: "Contoh: Air mineral botol di kamar." },
-            { word: "Room Service", translation: "Layanan pesan antar makanan ke kamar", category: "fnb", note: "Tersedia 24 jam di banyak hotel bintang 5." }
+            { 
+                word: "Breakfast", 
+                jp: "朝食", 
+                romaji: "Choushoku",
+                translation: "Makan pagi / Sarapan", 
+                category: "fnb", 
+                note: "Atau sering disebut 'Asagohan'." 
+            },
+            { 
+                word: "Water", 
+                jp: "お水", 
+                romaji: "Omizu",
+                translation: "Air putih", 
+                category: "fnb", 
+                note: "Disediakan secara cuma-cuma (Complimentary)." 
+            },
+            { 
+                word: "Menu", 
+                jp: "メニュー", 
+                romaji: "Menyuu",
+                translation: "Daftar hidangan", 
+                category: "fnb", 
+                note: "Satu kartu berisi pilihan makanan." 
+            },
+            { 
+                word: "Bill / Check", 
+                jp: "お勘定", 
+                romaji: "Okanjou",
+                translation: "Tagihan pembayaran", 
+                category: "fnb", 
+                note: "Diberikan setelah tamu selesai makan." 
+            }
         ];
 
         function displayVocab(filter = 'all') {
@@ -108,24 +200,37 @@
 
             filtered.forEach(item => {
                 const card = document.createElement('div');
-                card.className = 'vocab-card bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-600';
+                card.className = 'vocab-card bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-600 flex flex-col justify-between';
                 card.innerHTML = `
-                    <div class="flex justify-between items-start mb-2">
-                        <h3 class="text-xl font-bold text-blue-900">${item.word}</h3>
-                        <span class="text-[10px] uppercase bg-blue-100 text-blue-700 px-2 py-1 rounded font-bold">${item.category.replace('-', ' ')}</span>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] uppercase bg-slate-100 text-slate-500 px-2 py-1 rounded font-bold">${item.category.replace('-', ' ')}</span>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-tighter">English</h3>
+                            <p class="text-lg font-bold text-slate-800">${item.word}</p>
+                        </div>
+                        <div class="mb-4 bg-blue-50 p-3 rounded-lg border border-blue-100">
+                            <h3 class="text-xs font-bold text-blue-400 uppercase tracking-tighter">Japanese</h3>
+                            <p class="text-2xl font-bold text-blue-900 jp-font">${item.jp}</p>
+                            <p class="text-sm text-blue-600 font-medium italic">(${item.romaji})</p>
+                        </div>
+                        <div class="mb-2">
+                             <h3 class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Indonesia</h3>
+                             <p class="text-slate-700 font-semibold">${item.translation}</p>
+                        </div>
                     </div>
-                    <p class="text-slate-700 font-medium mb-2">${item.translation}</p>
-                    <p class="text-sm text-slate-500 italic">"${item.note}"</p>
+                    <div class="mt-4 pt-4 border-t border-slate-100">
+                        <p class="text-xs text-slate-400 leading-relaxed italic">Tips: ${item.note}</p>
+                    </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
         function filterCategory(cat) {
-            // Update UI tabs
             document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
             document.getElementById(`tab-${cat}`).classList.add('active');
-            
             displayVocab(cat);
         }
 
@@ -139,8 +244,9 @@
             const randomItem = vocabulary[Math.floor(Math.random() * vocabulary.length)];
             currentQuizAnswer = randomItem.translation;
             
-            document.getElementById('quiz-word').innerText = randomItem.word;
-            document.getElementById('quiz-cat').innerText = randomItem.category.toUpperCase();
+            document.getElementById('quiz-word').innerText = randomItem.jp;
+            document.getElementById('quiz-romaji').innerText = `(${randomItem.romaji})`;
+            document.getElementById('quiz-cat').innerText = randomItem.category;
 
             // Generate options
             let options = [randomItem.translation];
@@ -154,7 +260,7 @@
             optionsContainer.innerHTML = '';
             options.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "w-full py-3 px-4 rounded-lg border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition-all text-left font-medium";
+                btn.className = "w-full py-4 px-4 rounded-xl border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition-all text-center font-bold text-slate-700";
                 btn.innerText = opt;
                 btn.onclick = () => checkAnswer(opt, btn);
                 optionsContainer.appendChild(btn);
@@ -166,17 +272,16 @@
             feedback.classList.remove('hidden');
             
             if(selected === currentQuizAnswer) {
-                feedback.innerText = "Benar! Bagus sekali.";
-                feedback.className = "mt-4 font-semibold text-green-600";
-                element.classList.add('bg-green-100', 'border-green-500');
+                feedback.innerText = "YATTA! (Benar)";
+                feedback.className = "mt-4 p-3 rounded-lg font-bold bg-green-100 text-green-700 block";
+                element.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
             } else {
-                feedback.innerText = "Kurang tepat. Coba lagi!";
-                feedback.className = "mt-4 font-semibold text-red-600";
-                element.classList.add('bg-red-100', 'border-red-500');
+                feedback.innerText = "ZANNEN! (Coba lagi)";
+                feedback.className = "mt-4 p-3 rounded-lg font-bold bg-red-100 text-red-700 block";
+                element.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
             }
         }
 
-        // Initialize
         window.onload = () => {
             displayVocab();
             generateQuiz();
